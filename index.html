@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ma Boutique – Tableau de bord</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ma Boutique">
+<meta name="description" content="Démo : suivez commandes, stock, clients et avis depuis votre téléphone.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f4f1;--card:#fff;--ink:#15241f;--mut:#667570;--line:#e2e7e3;--acc:#0f766e;--accbg:#d9f0ec;--warn:#b45309;--warnbg:#fdecd0;--ok:#15803d;--okbg:#dcf3e2;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1715;--card:#18231f;--ink:#e8f0ec;--mut:#93a39c;--line:#26352f;--acc:#34d3c0;--accbg:#14403b;--warn:#f5b45a;--warnbg:#3d2c12;--ok:#6fd48a;--okbg:#17361f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1715;--card:#18231f;--ink:#e8f0ec;--mut:#93a39c;--line:#26352f;--acc:#34d3c0;--accbg:#14403b;--warn:#f5b45a;--warnbg:#3d2c12;--ok:#6fd48a;--okbg:#17361f;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html,body{background:var(--bg);color:var(--ink);font-family:'Bricolage Grotesque',system-ui,-apple-system,sans-serif}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{max-width:520px;margin:0 auto;padding:16px 16px 96px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+h1{font-size:22px;font-weight:800}
+.sub{color:var(--mut);font-size:14px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:6px}
+.hero{background:var(--acc);color:#fff;border-radius:20px;padding:20px;margin-bottom:12px}
+:root[data-theme="dark"] .hero,:root:not([data-theme="light"]) .hero{color:#06231f}
+.hero small{opacity:.85;font-size:14px}
+.hero b{display:block;font-size:44px;font-weight:800;line-height:1.1;margin:4px 0}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.card b{display:block;font-size:26px;font-weight:800}
+.card span{color:var(--mut);font-size:13px}
+h2{font-size:16px;font-weight:600;margin:18px 0 8px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.item p{font-size:15px;font-weight:600}
+.item small{color:var(--mut);font-size:13px}
+.tag{font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;border:0;font-family:inherit}
+.t-new{background:var(--warnbg);color:var(--warn)}
+.t-prep{background:var(--accbg);color:var(--acc)}
+.t-done{background:var(--okbg);color:var(--ok)}
+button{font-family:inherit;cursor:pointer}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px}
+.qty b{min-width:26px;text-align:center;font-size:17px}
+.low{color:var(--warn)}
+.wa{background:var(--acc);color:#fff;border:0;border-radius:99px;padding:8px 14px;font-weight:600;font-size:13px;text-decoration:none}
+:root[data-theme="dark"] .wa,:root:not([data-theme="light"]) .wa{color:#06231f}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}
+nav div{display:flex;width:100%;max-width:520px}
+nav button{flex:1;background:none;border:0;color:var(--mut);padding:10px 4px;font-size:13px;font-weight:600;border-radius:12px}
+nav button.on{color:var(--acc);background:var(--accbg)}
+.view{display:none}.view.on{display:block}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+.item small{display:block}
+.chips{display:flex;gap:8px;overflow-x:auto;margin-bottom:10px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 14px;font-size:13px;font-weight:600;white-space:nowrap}
+.chip.on{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+input{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin-bottom:10px}
+.form{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px}
+.form input{margin:0}
+.add{width:100%;background:var(--acc);color:var(--bg);border:0;border-radius:12px;padding:13px;font-weight:600;font-size:15px;margin-top:8px}
+.det{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:-4px 0 8px;font-size:14px}
+.det p{margin:4px 0}.det span{color:var(--mut);display:inline-block;width:80px}
+.stars{color:#e0a100;font-size:13px;margin-left:6px}
+.rep{margin-top:6px;color:var(--ok)}
+.item>div{flex:1}
+.item .tag,.item .qty,.item .wa{flex:none}
+#chart svg{display:block;margin-bottom:6px}
+nav button{font-size:12px}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Ma Boutique</h1><p class="sub"><span class="dot"></span>Boutique ouverte · données de démo</p></div>
+</header>
+
+<section id="v-home" class="view on">
+  <div class="hero"><small>Ventes du jour</small><b id="ca">0 €</b><small id="nbcmd"></small></div>
+  <div class="row">
+    <div class="card"><b id="kNew">0</b><span>Commandes à traiter</span></div>
+    <div class="card"><b id="kLow">0</b><span>Produits presque épuisés</span></div>
+  </div>
+  <h2>Cette semaine</h2>
+  <div class="card" id="chart"></div>
+  <h2>À faire maintenant</h2>
+  <div id="todo"></div>
+  <div class="card" style="margin-top:16px"><p style="font-weight:600">Ceci est une démo</p><small class="sub">Les chiffres sont fictifs. Touchez, modifiez, ajoutez un produit : tout est fait pour essayer.</small><button class="add" id="reset" style="background:var(--accbg);color:var(--acc)">Remettre la démo à zéro</button></div>
+</section>
+
+<section id="v-orders" class="view"><h2>Commandes</h2><input id="q" placeholder="Rechercher un client ou un produit" aria-label="Rechercher"><div class="chips"><button class="chip on" data-f="all">Toutes</button><button class="chip" data-f="new">Nouvelles</button><button class="chip" data-f="prep">En préparation</button><button class="chip" data-f="done">Expédiées</button></div><div id="orders"></div></section>
+<section id="v-stock" class="view"><h2>Stock</h2><p class="sub" id="stockval" style="margin-bottom:10px"></p><div id="stock"></div><h2>Ajouter un produit</h2><div class="form"><input id="pn" placeholder="Nom" aria-label="Nom"><input id="pp" type="number" inputmode="decimal" placeholder="Prix €" aria-label="Prix"><input id="pq" type="number" inputmode="numeric" placeholder="Qté" aria-label="Quantité"></div><button class="add" id="addp">Ajouter au stock</button></section>
+<section id="v-clients" class="view"><h2>Clients</h2><div id="clients"></div></section>
+<section id="v-reviews" class="view"><h2>Avis clients</h2><p class="sub" id="revavg" style="margin-bottom:10px"></p><div id="reviews"></div></section>
+
+<div class="toast" id="toast"></div>
+<nav><div>
+  <button class="on" data-v="home">Accueil</button>
+  <button data-v="orders">Commandes</button>
+  <button data-v="stock">Stock</button>
+  <button data-v="clients">Clients</button>
+  <button data-v="reviews">Avis</button>
+</div></nav>
+
+<script>
+var KEY='boutique-demo-v2';
+var init={
+ orders:[
+  {id:1,client:'Sarah M.',items:'2 × Savon d’Alep',total:18,s:'new'},
+  {id:2,client:'Karim B.',items:'1 × Huile d’argan',total:24,s:'new'},
+  {id:3,client:'Julie D.',items:'3 × Bougie lavande',total:36,s:'prep'},
+  {id:4,client:'Marc T.',items:'1 × Coffret découverte',total:49,s:'done'}],
+ stock:[
+  {n:'Savon d’Alep',q:14},{n:'Huile d’argan',q:3},{n:'Bougie lavande',q:22},{n:'Coffret découverte',q:2}],
+ clients:[
+  {n:'Sarah M.',t:'06 12 34 56 78',o:5},{n:'Karim B.',t:'06 98 76 54 32',o:2},{n:'Julie D.',t:'07 11 22 33 44',o:8},{n:'Marc T.',t:'06 55 44 33 22',o:1}]
+};
+var S;
+try{var raw=localStorage.getItem(KEY);S=raw?JSON.parse(raw):null}catch(e){S=null}
+if(!S)S=JSON.parse(JSON.stringify(init));
+if(!S.rev){
+ var ex={1:['12 rue des Lilas, Lyon','Carte bancaire','Emballage cadeau demandé'],2:['4 avenue Foch, Paris','PayPal',''],3:['8 rue Mercière, Lyon','Carte bancaire','Livraison avant samedi'],4:['21 bd Gambetta, Nice','Carte bancaire','']};
+ S.orders.forEach(function(o){var e=ex[o.id];o.addr=e[0];o.pay=e[1];o.note=e[2]});
+ var pr=[6,24,12,49];S.stock.forEach(function(p,i){p.p=pr[i]});
+ S.week=[120,95,160,140,210,185];
+ S.rev=[{id:1,n:'Léa P.',st:5,t:'Savon délicieux, livraison rapide.',r:''},{id:2,n:'Thomas R.',st:3,t:'Bon produit mais colis un peu abîmé.',r:''},{id:3,n:'Inès K.',st:5,t:'Je recommande, très bon accueil.',r:'Merci Inès, à bientôt !'}];
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function $(id){return document.getElementById(id)}
+var label={new:'Nouvelle',prep:'En préparation',done:'Expédiée'};
+var next={new:'prep',prep:'done',done:'done'};
+function toast(m){var t=$('toast');t.textContent=m;t.className='toast show';setTimeout(function(){t.className='toast'},1600)}
+function orderRow(o){
+ return '<div class="item"><div><p>'+o.client+' · '+o.total+' €</p><small>'+o.items+'</small></div>'+
+ '<button class="tag t-'+o.s+'" data-o="'+o.id+'">'+label[o.s]+'</button></div>';
+}
+function render(){
+ var ca=0,n=0,nw=0;
+ S.orders.forEach(function(o){ca+=o.total;n++;if(o.s==='new')nw++});
+ var low=S.stock.filter(function(p){return p.q<=3});
+ $('ca').textContent=ca+' €';
+ $('nbcmd').textContent=n+' commandes aujourd’hui';
+ $('kNew').textContent=nw;$('kLow').textContent=low.length;
+ var td=S.orders.filter(function(o){return o.s==='new'}).map(orderRow).join('');
+ td+=low.map(function(p){return '<div class="item"><div><p class="low">'+p.n+'</p><small>Plus que '+p.q+' en stock</small></div></div>'}).join('');
+ $('todo').innerHTML=td||'<div class="item"><small>Rien à faire, tout est à jour.</small></div>';
+ $('orders').innerHTML=S.orders.map(orderRow).join('');
+ $('stock').innerHTML=S.stock.map(function(p,i){
+  return '<div class="item"><p class="'+(p.q<=3?'low':'')+'">'+p.n+'</p><div class="qty"><button data-s="'+i+'" data-d="-1" aria-label="Retirer un">−</button><b>'+p.q+'</b><button data-s="'+i+'" data-d="1" aria-label="Ajouter un">+</button></div></div>';
+ }).join('');
+ $('clients').innerHTML=S.clients.map(function(c){
+  var num=c.t.replace(/\s/g,'').replace(/^0/,'33');
+  return '<div class="item"><div><p>'+c.n+'</p><small>'+c.o+' commandes</small></div><a class="wa" href="https://wa.me/'+num+'" target="_blank" rel="noopener">WhatsApp</a></div>';
+ }).join('');
+}
+document.addEventListener('click',function(e){
+ var b=e.target.closest('button');if(!b)return;
+ if(b.dataset.v){
+  document.querySelectorAll('.view').forEach(function(v){v.classList.remove('on')});
+  document.querySelectorAll('nav button').forEach(function(x){x.classList.remove('on')});
+  $('v-'+b.dataset.v).classList.add('on');b.classList.add('on');window.scrollTo(0,0);return;
+ }
+ if(b.dataset.o){
+  var o=S.orders.find(function(x){return x.id==b.dataset.o});
+  if(o&&o.s!=='done'){o.s=next[o.s];save();render();toast('Commande : '+label[o.s])}
+  return;
+ }
+ if(b.dataset.s){
+  var p=S.stock[b.dataset.s];p.q=Math.max(0,p.q+Number(b.dataset.d));save();render();
+ }
+});
+var OPEN=0,FILT='all',Q='';
+function stars(n){return '★★★★★'.slice(0,n)+'☆☆☆☆☆'.slice(0,5-n)}
+function orderRow(o){
+ return '<div class="ord"><div class="item" data-open="'+o.id+'"><div><p>'+o.client+' · '+o.total+' €</p><small>'+o.items+'</small></div><button class="tag t-'+o.s+'" data-o="'+o.id+'">'+label[o.s]+'</button></div>'+
+ (OPEN===o.id?'<div class="det"><p><span>Adresse</span>'+o.addr+'</p><p><span>Paiement</span>'+o.pay+'</p>'+(o.note?'<p><span>Note</span>'+o.note+'</p>':'')+'</div>':'')+'</div>';
+}
+function render(){
+ var ca=0,nw=0;
+ S.orders.forEach(function(o){ca+=o.total;if(o.s==='new')nw++});
+ var low=S.stock.filter(function(p){return p.q<=3});
+ var un=S.rev.filter(function(r){return !r.r});
+ $('ca').textContent=ca+' €';
+ $('nbcmd').textContent=S.orders.length+' commandes aujourd’hui';
+ $('kNew').textContent=nw;$('kLow').textContent=low.length;
+ var wk=S.week.concat([ca]),mx=Math.max.apply(null,wk),d='LMMJVSD',svg='',sum=0;
+ wk.forEach(function(v,i){sum+=v;var h=Math.round(v/mx*66),x=i*42+8;
+  svg+='<rect x="'+x+'" y="'+(82-h)+'" width="30" height="'+h+'" rx="6" style="fill:var('+(i===6?'--acc':'--line')+')"/><text x="'+(x+15)+'" y="'+(78-h)+'" text-anchor="middle" style="fill:var(--ink);font-size:10px">'+v+'</text><text x="'+(x+15)+'" y="99" text-anchor="middle" style="fill:var(--mut);font-size:11px">'+d[i]+'</text>'});
+ $('chart').innerHTML='<svg viewBox="0 0 300 104" width="100%" role="img" aria-label="Ventes des 7 derniers jours">'+svg+'</svg><span>Moyenne : '+Math.round(sum/7)+' € par jour</span>';
+ var td=S.orders.filter(function(o){return o.s==='new'}).map(orderRow).join('');
+ td+=low.map(function(p){return '<div class="item"><div><p class="low">'+p.n+'</p><small>Plus que '+p.q+' en stock</small></div></div>'}).join('');
+ if(un.length)td+='<div class="item"><div><p>Avis sans réponse : '+un.length+'</p><small>Un client attend votre réponse</small></div></div>';
+ $('todo').innerHTML=td||'<div class="item"><small>Rien à faire, tout est à jour.</small></div>';
+ var L=S.orders.filter(function(o){return (FILT==='all'||o.s===FILT)&&(o.client+' '+o.items).toLowerCase().indexOf(Q)>-1});
+ $('orders').innerHTML=L.map(orderRow).join('')||'<div class="item"><small>Aucune commande trouvée.</small></div>';
+ document.querySelectorAll('.chip').forEach(function(c){c.classList.toggle('on',c.dataset.f===FILT)});
+ var val=0;S.stock.forEach(function(p){val+=p.q*p.p});
+ $('stockval').textContent='Valeur du stock : '+val+' € · '+S.stock.length+' produits';
+ $('stock').innerHTML=S.stock.map(function(p,i){
+  return '<div class="item"><div><p class="'+(p.q<=3?'low':'')+'">'+p.n+'</p><small>'+p.p+' € l’unité'+(p.q<=3?' · à recommander':'')+'</small></div><div class="qty"><button data-s="'+i+'" data-d="-1" aria-label="Retirer un">−</button><b>'+p.q+'</b><button data-s="'+i+'" data-d="1" aria-label="Ajouter un">+</button></div></div>';
+ }).join('');
+ $('clients').innerHTML=S.clients.map(function(c){
+  var num=c.t.replace(/\s/g,'').replace(/^0/,'33');
+  return '<div class="item"><div><p>'+c.n+(c.o>=5?' <span class="tag t-prep">Fidèle</span>':'')+'</p><small>'+c.o+' commandes · '+c.t+'</small></div><a class="wa" href="https://wa.me/'+num+'" target="_blank" rel="noopener">WhatsApp</a></div>';
+ }).join('');
+ var tot=0;S.rev.forEach(function(r){tot+=r.st});
+ $('revavg').textContent=(tot/S.rev.length).toFixed(1).replace('.',',')+' / 5 · '+S.rev.length+' avis';
+ $('reviews').innerHTML=S.rev.map(function(r){
+  return '<div class="item"><div><p>'+r.n+'<span class="stars">'+stars(r.st)+'</span></p><small>'+r.t+'</small>'+(r.r?'<small class="rep">Votre réponse : '+r.r+'</small>':'')+'</div>'+(r.r?'':'<button class="tag t-new" data-r="'+r.id+'">Répondre</button>')+'</div>';
+ }).join('');
+}
+document.addEventListener('click',function(e){
+ var t=e.target,b=t.closest('button'),r;
+ if(b&&b.id==='reset'){try{localStorage.removeItem(KEY)}catch(x){}location.reload();return}
+ if(b&&b.dataset.f){FILT=b.dataset.f;render();return}
+ if(b&&b.dataset.r){var v=S.rev.find(function(x){return x.id==b.dataset.r});v.r=v.st>=4?'Merci beaucoup pour votre retour, à très bientôt !':'Désolé pour ce souci, nous vous contactons pour arranger ça.';save();render();toast('Réponse enregistrée');return}
+ if(b&&b.id==='addp'){var n=$('pn').value.trim(),p=Number($('pp').value),q=Math.round(Number($('pq').value))||0;if(!n||!(p>0)){toast('Indiquez un nom et un prix');return}S.stock.push({n:n,p:p,q:Math.max(0,q)});$('pn').value=$('pp').value=$('pq').value='';save();render();toast('Produit ajouté');return}
+ if(!b&&!t.closest('a')&&(r=t.closest('[data-open]'))){var id=Number(r.dataset.open);OPEN=OPEN===id?0:id;render()}
+});
+$('q').addEventListener('input',function(e){Q=e.target.value.trim().toLowerCase();render()});
+render();
+</script>
+</body>
+</html>
