@@ -4,266 +4,247 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ma Boutique – Tableau de bord</title>
+<meta name="claude:search" content="Démo d’application mobile pour commerçants en Côte d’Ivoire : ventes en FCFA, commandes, stock, clients, rendez-vous, avis et messages WhatsApp. Tableau de bord à glisser comme un écran d’accueil de téléphone.">
+<meta name="theme-color" content="#0f766e">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Ma Boutique">
-<meta name="description" content="Démo : suivez commandes, stock, clients et avis depuis votre téléphone.">
-
+<meta name="mobile-web-app-capable" content="yes">
+<script>try{var t=localStorage.getItem('boutique-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}</script>
 <style>
-:root{--bg:#f2f4f1;--card:#fff;--ink:#15241f;--mut:#667570;--line:#e2e7e3;--acc:#0f766e;--accbg:#d9f0ec;--warn:#b45309;--warnbg:#fdecd0;--ok:#15803d;--okbg:#dcf3e2;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1715;--card:#18231f;--ink:#e8f0ec;--mut:#93a39c;--line:#26352f;--acc:#34d3c0;--accbg:#14403b;--warn:#f5b45a;--warnbg:#3d2c12;--ok:#6fd48a;--okbg:#17361f;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0f1715;--card:#18231f;--ink:#e8f0ec;--mut:#93a39c;--line:#26352f;--acc:#34d3c0;--accbg:#14403b;--warn:#f5b45a;--warnbg:#3d2c12;--ok:#6fd48a;--okbg:#17361f;color-scheme:dark}
-*{box-sizing:border-box;margin:0}
-html,body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
-:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-body{max-width:520px;margin:0 auto;padding:16px 16px 96px}
-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+:root{--bg:#f2f4f1;--card:#fff;--ink:#15241f;--mut:#667570;--line:#e2e7e3;--acc:#0f766e;--accbg:#d9f0ec;--warn:#b45309;--warnbg:#fdecd0;--ok:#15803d;--okbg:#dcf3e2;--on:#fff;color-scheme:light}
+:root[data-theme=dark]{--bg:#0f1715;--card:#18231f;--ink:#e8f0ec;--mut:#93a39c;--line:#26352f;--acc:#34d3c0;--accbg:#14403b;--warn:#f5b45a;--warnbg:#3d2c12;--ok:#6fd48a;--okbg:#17361f;--on:#06231f;color-scheme:dark}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{height:100%;padding-top:env(safe-area-inset-top,0px)}
+html,body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;overflow:hidden}
+body{height:100%;max-width:520px;margin:0 auto;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px 8px}
 h1{font-size:22px;font-weight:800}
 .sub{color:var(--mut);font-size:14px}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:6px}
-.hero{background:var(--acc);color:#fff;border-radius:20px;padding:20px;margin-bottom:12px}
-:root[data-theme="dark"] .hero,:root:not([data-theme="light"]) .hero{color:#06231f}
-.hero small{opacity:.85;font-size:14px}
-.hero b{display:block;font-size:44px;font-weight:800;line-height:1.1;margin:4px 0}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
-.card b{display:block;font-size:26px;font-weight:800}
-.card span{color:var(--mut);font-size:13px}
+#gear{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:22px}
+#vp{flex:1;min-height:0;overflow:hidden}
+#pager{display:flex;width:100%;height:100%;will-change:transform}
+.view{flex:0 0 100%;min-width:0;height:100%;overflow-y:auto;overflow-x:hidden;padding:4px 16px 110px;touch-action:pan-y}
 h2{font-size:16px;font-weight:600;margin:18px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
+.card summary{font-weight:600;cursor:pointer}
+.help p{margin:8px 0;font-size:14px;line-height:1.5}
+.hero{background:var(--acc);color:var(--on);border-radius:20px;padding:20px;margin-bottom:10px}
+.hero b{display:block;font-size:36px;font-weight:800;line-height:1.15;margin:4px 0}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.row .card{margin:0}
+.kpi b{display:block;font-size:26px;font-weight:800}
+.kpi span,.goal span{color:var(--mut);font-size:13px}
+.goal strong{display:block;font-size:22px;margin:2px 0 8px}
+.bar{height:10px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:6px}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:9px}
 .item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.item>div:first-child{flex:1;min-width:0}
 .item p{font-size:15px;font-weight:600}
-.item small{color:var(--mut);font-size:13px}
-.tag{font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;border:0;font-family:inherit}
-.t-new{background:var(--warnbg);color:var(--warn)}
-.t-prep{background:var(--accbg);color:var(--acc)}
-.t-done{background:var(--okbg);color:var(--ok)}
+.item small{display:block;color:var(--mut);font-size:13px}
+.tag{font-size:12px;font-weight:600;padding:5px 10px;border-radius:99px;border:0;font-family:inherit;flex:none}
+.t-new{background:var(--warnbg);color:var(--warn)}.t-prep{background:var(--accbg);color:var(--acc)}.t-done{background:var(--okbg);color:var(--ok)}
 button{font-family:inherit;cursor:pointer}
-.qty{display:flex;align-items:center;gap:10px}
-.qty button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px}
+.qty{display:flex;align-items:center;gap:10px;flex:none}
+.qty button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px}
 .qty b{min-width:26px;text-align:center;font-size:17px}
 .low{color:var(--warn)}
-.wa{background:var(--acc);color:#fff;border:0;border-radius:99px;padding:8px 14px;font-weight:600;font-size:13px;text-decoration:none}
-:root[data-theme="dark"] .wa,:root:not([data-theme="light"]) .wa{color:#06231f}
-nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}
-nav div{display:flex;width:100%;max-width:520px}
-nav button{flex:1;background:none;border:0;color:var(--mut);padding:10px 4px;font-size:13px;font-weight:600;border-radius:12px}
-nav button.on{color:var(--acc);background:var(--accbg)}
-.view{display:none}.view.on{display:block}
-.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}
-.toast.show{opacity:1}
-.item small{display:block}
+.wa{background:var(--acc);color:var(--on);border:0;border-radius:99px;padding:8px 14px;font-weight:600;font-size:13px;text-decoration:none;flex:none}
 .chips{display:flex;gap:8px;overflow-x:auto;margin-bottom:10px}
 .chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 14px;font-size:13px;font-weight:600;white-space:nowrap}
-.chip.on{background:var(--acc);color:var(--bg);border-color:var(--acc)}
-input{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin-bottom:10px}
-.form{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px}
-.form input{margin:0}
-.add{width:100%;background:var(--acc);color:var(--bg);border:0;border-radius:12px;padding:13px;font-weight:600;font-size:15px;margin-top:8px}
+.chip.on{background:var(--acc);color:var(--on);border-color:var(--acc)}
+input,select{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-top:8px}
+.add{width:100%;background:var(--acc);color:var(--on);border:0;border-radius:12px;padding:13px;font-weight:600;font-size:15px;margin-top:10px}
+.soft{background:var(--accbg);color:var(--acc)}
 .det{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:-4px 0 8px;font-size:14px}
-.det p{margin:4px 0}.det span{color:var(--mut);display:inline-block;width:80px}
+.det p{margin:4px 0}.det span{color:var(--mut);display:inline-block;min-width:120px}
 .stars{color:#e0a100;font-size:13px;margin-left:6px}
 .rep{margin-top:6px;color:var(--ok)}
-.item>div{flex:1}
-.item .tag,.item .qty,.item .wa{flex:none}
-#chart svg{display:block;margin-bottom:6px}
-nav button{font-size:12px}
-html{height:100%}
-html,body{overflow:hidden}
-body{height:100%;padding:0;display:flex;flex-direction:column}
-header{padding:12px 16px 8px;margin-bottom:0}
-#vp{flex:1;min-height:0;overflow:hidden;width:100%}
-#pager{display:flex;width:100%;height:100%;will-change:transform}
-.view{display:block;flex:0 0 100%;min-width:0;height:100%;overflow-y:auto;overflow-x:hidden;padding:4px 16px 110px;touch-action:pan-y;-webkit-overflow-scrolling:touch}
+.msg{font-size:14px;line-height:1.45;margin:6px 0 10px}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}
+nav div{display:flex;max-width:520px;margin:0 auto}
+nav button{flex:1;background:none;border:0;color:var(--mut);padding:10px 2px;font-size:12px;font-weight:600;border-radius:12px}
+nav button.on{color:var(--acc);background:var(--accbg)}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30}
+.toast.show{opacity:1}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;z-index:20}
+.sheet.on{display:flex}
+.panel{width:100%;max-width:520px;margin:0 auto;background:var(--card);border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px))}
+.ph{display:flex;justify-content:space-between;align-items:center;font-size:18px;margin-bottom:6px}
+label{display:block;font-size:13px;color:var(--mut);margin-top:10px}
 </style>
 </head>
 <body>
 <header>
-  <div><h1>Ma Boutique</h1><p class="sub"><span class="dot"></span>Boutique ouverte · données de démo</p></div>
+  <div><h1 id="shop">Ma Boutique</h1><p class="sub"><span class="dot"></span>Boutique ouverte · données de démo</p></div>
+  <button id="gear" aria-label="Paramètres">⚙︎</button>
 </header>
-
 <div id="vp"><div id="pager">
-<section id="v-home" class="view on">
-  <details class="card" open style="margin-bottom:12px"><summary style="font-weight:600;cursor:pointer">C’est quoi cette page ?</summary><p style="margin:10px 0 8px;font-size:15px;line-height:1.45">Voici l’appli qu’aurait un commerçant sur son téléphone : ses ventes, ses commandes, son stock, ses clients et ses avis, au même endroit. Les chiffres sont fictifs.</p><p style="font-size:14px;line-height:1.5"><b style="display:inline;font-size:14px">Essayez en 4 gestes :</b><br>1. Touchez le bouton <b style="display:inline;font-size:14px">Nouvelle</b> d’une commande pour la faire avancer<br>2. Allez dans <b style="display:inline;font-size:14px">Stock</b> et touchez + ou −<br>3. Allez dans <b style="display:inline;font-size:14px">Avis</b> et touchez Répondre<br>4. Glissez l’écran vers la gauche ou la droite pour changer de page</p></details>
-  <div class="hero"><small>Ventes du jour</small><b id="ca">0 €</b><small id="nbcmd"></small></div>
-  <div class="row">
-    <div class="card"><b id="kNew">0</b><span>Commandes à traiter</span></div>
-    <div class="card"><b id="kLow">0</b><span>Produits presque épuisés</span></div>
-  </div>
-  <h2>Cette semaine</h2>
-  <div class="card" id="chart"></div>
-  <h2>À faire maintenant</h2>
-  <div id="todo"></div>
-  <div class="card" style="margin-top:16px"><p style="font-weight:600">Ceci est une démo</p><small class="sub">Les chiffres sont fictifs. Touchez, modifiez, ajoutez un produit : tout est fait pour essayer.</small><button class="add" id="reset" style="background:var(--accbg);color:var(--acc)">Remettre la démo à zéro</button></div>
+
+<section id="v-home" class="view">
+  <details class="card help" open><summary>C’est quoi cette page ?</summary>
+    <p>Voici l’appli qu’aurait un commerçant sur son téléphone : ses ventes en FCFA, ses commandes, son stock, ses clients, ses rendez-vous et ses avis, au même endroit. Les chiffres sont fictifs.</p>
+    <p><b>Essayez en 4 gestes :</b><br>1. Touchez le statut d’une commande pour la faire avancer<br>2. Dans <b>Commandes</b>, ouvrez « Nouvelle commande » et ajoutez-en une<br>3. Touchez ⚙︎ en haut à droite : mode sombre, objectif, nom de la boutique<br>4. Glissez l’écran vers la gauche ou la droite pour changer de page</p>
+    <p class="sub">Nouveau : rendez-vous, avis et messages WhatsApp sont dans l’onglet <b>Plus</b>. Sur Android : menu ⋮ de Chrome → « Ajouter à l’écran d’accueil ».</p>
+  </details>
+  <div class="hero"><small>Ventes du jour</small><b id="ca"></b><small id="nbcmd"></small></div>
+  <div class="card goal" id="goal"></div>
+  <div class="row"><div class="card kpi"><b id="kNew">0</b><span>Commandes à traiter</span></div><div class="card kpi"><b id="kLow">0</b><span>Produits presque épuisés</span></div></div>
+  <div id="lowbox"></div>
+  <h2>Cette semaine</h2><div class="card" id="chart"></div>
+  <h2>À traiter</h2><div id="todo"></div>
+  <div class="card"><p style="font-weight:600">Ceci est une démo</p><p class="sub">Touchez, modifiez, ajoutez : tout est fait pour essayer.</p><button class="add soft rst">Remettre la démo à zéro</button></div>
 </section>
 
-<section id="v-orders" class="view"><h2>Commandes</h2><input id="q" placeholder="Rechercher un client ou un produit" aria-label="Rechercher"><div class="chips"><button class="chip on" data-f="all">Toutes</button><button class="chip" data-f="new">Nouvelles</button><button class="chip" data-f="prep">En préparation</button><button class="chip" data-f="done">Expédiées</button></div><div id="orders"></div></section>
-<section id="v-stock" class="view"><h2>Stock</h2><p class="sub" id="stockval" style="margin-bottom:10px"></p><div id="stock"></div><h2>Ajouter un produit</h2><div class="form"><input id="pn" placeholder="Nom" aria-label="Nom"><input id="pp" type="number" inputmode="decimal" placeholder="Prix €" aria-label="Prix"><input id="pq" type="number" inputmode="numeric" placeholder="Qté" aria-label="Quantité"></div><button class="add" id="addp">Ajouter au stock</button></section>
-<section id="v-clients" class="view"><h2>Clients</h2><div id="clients"></div></section>
-<section id="v-reviews" class="view"><h2>Avis clients</h2><p class="sub" id="revavg" style="margin-bottom:10px"></p><div id="reviews"></div></section>
+<section id="v-orders" class="view">
+  <h2>Commandes</h2>
+  <details class="card"><summary>＋ Nouvelle commande</summary>
+    <input id="oc" placeholder="Nom du client" aria-label="Client">
+    <select id="op" aria-label="Produit"></select>
+    <input id="oq" type="number" inputmode="numeric" value="1" min="1" aria-label="Quantité">
+    <select id="opay" aria-label="Paiement"><option>Orange Money</option><option>MTN MoMo</option><option>Wave</option><option>Espèces</option></select>
+    <button class="add" id="addo">Enregistrer la commande</button>
+  </details>
+  <div class="chips"><button class="chip on" data-f="all">Toutes</button><button class="chip" data-f="new">Nouvelles</button><button class="chip" data-f="prep">En préparation</button><button class="chip" data-f="done">Expédiées</button></div>
+  <div id="orders"></div>
+</section>
 
+<section id="v-stock" class="view">
+  <h2>Stock</h2><p class="sub" id="stockval" style="margin-bottom:10px"></p><div id="stock"></div>
+  <h2>Ajouter un produit</h2>
+  <input id="pn" placeholder="Nom du produit" aria-label="Nom"><input id="pp" type="number" inputmode="numeric" placeholder="Prix en FCFA" aria-label="Prix"><input id="pq" type="number" inputmode="numeric" placeholder="Quantité" aria-label="Quantité">
+  <button class="add" id="addp">Ajouter au stock</button>
+</section>
+
+<section id="v-clients" class="view">
+  <h2>Clients</h2><input id="cq" placeholder="Rechercher un client" aria-label="Rechercher" style="margin:0 0 10px"><div id="clients"></div>
+</section>
+
+<section id="v-plus" class="view">
+  <h2>Plus</h2>
+  <div class="chips"><button class="chip on" data-u="rdv">Rendez-vous</button><button class="chip" data-u="avis">Avis</button><button class="chip" data-u="msg">Messages</button></div>
+  <div id="plus"></div>
+</section>
+
+</div></div>
+
+<div class="sheet" id="sheet"><div class="panel">
+  <div class="ph"><b>Paramètres</b><button class="tag t-prep" id="x">Fermer</button></div>
+  <label>Nom de la boutique<input id="sn"></label>
+  <label>Objectif du mois (FCFA)<input id="sg" type="number" inputmode="numeric"></label>
+  <div class="item" style="margin-top:12px"><p>Mode sombre</p><button class="tag t-prep" id="theme"></button></div>
+  <button class="add soft rst">Remettre la démo à zéro</button>
 </div></div>
 <div class="toast" id="toast"></div>
 <nav><div>
-  <button class="on" data-v="home">Accueil</button>
-  <button data-v="orders">Commandes</button>
-  <button data-v="stock">Stock</button>
-  <button data-v="clients">Clients</button>
-  <button data-v="reviews">Avis</button>
+  <button data-i="0" class="on">Accueil</button><button data-i="1">Commandes</button><button data-i="2">Stock</button><button data-i="3">Clients</button><button data-i="4">Plus</button>
 </div></nav>
 
 <script>
-var KEY='boutique-demo-v2';
-var init={
- orders:[
-  {id:1,client:'Sarah M.',items:'2 × Savon d’Alep',total:18,s:'new'},
-  {id:2,client:'Karim B.',items:'1 × Huile d’argan',total:24,s:'new'},
-  {id:3,client:'Julie D.',items:'3 × Bougie lavande',total:36,s:'prep'},
-  {id:4,client:'Marc T.',items:'1 × Coffret découverte',total:49,s:'done'}],
- stock:[
-  {n:'Savon d’Alep',q:14},{n:'Huile d’argan',q:3},{n:'Bougie lavande',q:22},{n:'Coffret découverte',q:2}],
- clients:[
-  {n:'Sarah M.',t:'06 12 34 56 78',o:5},{n:'Karim B.',t:'06 98 76 54 32',o:2},{n:'Julie D.',t:'07 11 22 33 44',o:8},{n:'Marc T.',t:'06 55 44 33 22',o:1}]
-};
-var S;
-try{var raw=localStorage.getItem(KEY);S=raw?JSON.parse(raw):null}catch(e){S=null}
+var KEY='boutique-demo-v3';
+function $(i){return document.getElementById(i)}
+function F(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0')+'\u00a0FCFA'}
+function E(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var init={shop:'Ma Boutique',goal:600000,base:410000,week:[24000,18500,36000,31500,52000,44000],
+ stock:[{n:'Savon d’Alep',p:1500,q:14},{n:'Beurre de karité',p:3000,q:3},{n:'Bougie parfumée',p:2500,q:22},{n:'Pagne wax',p:8000,q:2},{n:'Coffret découverte',p:15000,q:9}],
+ orders:[{id:1,client:'Aminata K.',prod:'Savon d’Alep',qty:2,total:3000,pay:'Orange Money',s:'new'},{id:2,client:'Yao B.',prod:'Beurre de karité',qty:1,total:3000,pay:'Wave',s:'new'},{id:3,client:'Fatou D.',prod:'Bougie parfumée',qty:3,total:7500,pay:'MTN MoMo',s:'prep'},{id:4,client:'Kouassi M.',prod:'Coffret découverte',qty:1,total:15000,pay:'Espèces',s:'done'}],
+ clients:[{n:'Aminata K.',t:'07 00 00 00 01',h:[['Savon d’Alep ×4',6000],['Pagne wax ×1',8000]]},{n:'Yao B.',t:'05 00 00 00 02',h:[['Beurre de karité ×2',6000]]},{n:'Fatou D.',t:'01 00 00 00 03',h:[['Bougie parfumée ×6',15000],['Savon d’Alep ×2',3000],['Pagne wax ×2',16000]]},{n:'Kouassi M.',t:'07 00 00 00 04',h:[]}],
+ rdv:[{id:1,n:'Aminata K.',w:'Retrait de commande',d:0,h:'10:00',s:'ok'},{id:2,n:'Yao B.',w:'Essayage pagne',d:1,h:'14:30',s:'wait'},{id:3,n:'Fatou D.',w:'Livraison à Cocody',d:2,h:'09:00',s:'ok'},{id:4,n:'Serge N.',w:'Commande en gros',d:3,h:'16:00',s:'wait'},{id:5,n:'Mariam S.',w:'Retrait coffret',d:4,h:'11:00',s:'fin'}],
+ rev:[{id:1,n:'Awa T.',st:5,t:'Beurre de karité de super qualité, livraison rapide.',r:''},{id:2,n:'Serge N.',st:3,t:'Bon produit mais colis un peu abîmé.',r:''},{id:3,n:'Mariam S.',st:5,t:'Très bon accueil, je recommande.',r:'Merci Mariam, à bientôt !'}]};
+var S;try{var raw=localStorage.getItem(KEY);S=raw?JSON.parse(raw):null}catch(e){S=null}
 if(!S)S=JSON.parse(JSON.stringify(init));
-if(!S.rev){
- var ex={1:['12 rue des Lilas, Lyon','Carte bancaire','Emballage cadeau demandé'],2:['4 avenue Foch, Paris','PayPal',''],3:['8 rue Mercière, Lyon','Carte bancaire','Livraison avant samedi'],4:['21 bd Gambetta, Nice','Carte bancaire','']};
- S.orders.forEach(function(o){var e=ex[o.id];o.addr=e[0];o.pay=e[1];o.note=e[2]});
- var pr=[6,24,12,49];S.stock.forEach(function(p,i){p.p=pr[i]});
- S.week=[120,95,160,140,210,185];
- S.rev=[{id:1,n:'Léa P.',st:5,t:'Savon délicieux, livraison rapide.',r:''},{id:2,n:'Thomas R.',st:3,t:'Bon produit mais colis un peu abîmé.',r:''},{id:3,n:'Inès K.',st:5,t:'Je recommande, très bon accueil.',r:'Merci Inès, à bientôt !'}];
-}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-function $(id){return document.getElementById(id)}
-var label={new:'Nouvelle',prep:'En préparation',done:'Expédiée'};
-var next={new:'prep',prep:'done',done:'done'};
-function toast(m){var t=$('toast');t.textContent=m;t.className='toast show';setTimeout(function(){t.className='toast'},1600)}
-function orderRow(o){
- return '<div class="item"><div><p>'+o.client+' · '+o.total+' €</p><small>'+o.items+'</small></div>'+
- '<button class="tag t-'+o.s+'" data-o="'+o.id+'">'+label[o.s]+'</button></div>';
-}
-function render(){
- var ca=0,n=0,nw=0;
- S.orders.forEach(function(o){ca+=o.total;n++;if(o.s==='new')nw++});
- var low=S.stock.filter(function(p){return p.q<=3});
- $('ca').textContent=ca+' €';
- $('nbcmd').textContent=n+' commandes aujourd’hui';
- $('kNew').textContent=nw;$('kLow').textContent=low.length;
- var td=S.orders.filter(function(o){return o.s==='new'}).map(orderRow).join('');
- td+=low.map(function(p){return '<div class="item"><div><p class="low">'+p.n+'</p><small>Plus que '+p.q+' en stock</small></div></div>'}).join('');
- $('todo').innerHTML=td||'<div class="item"><small>Rien à faire, tout est à jour.</small></div>';
- $('orders').innerHTML=S.orders.map(orderRow).join('');
- $('stock').innerHTML=S.stock.map(function(p,i){
-  return '<div class="item"><p class="'+(p.q<=3?'low':'')+'">'+p.n+'</p><div class="qty"><button data-s="'+i+'" data-d="-1" aria-label="Retirer un">−</button><b>'+p.q+'</b><button data-s="'+i+'" data-d="1" aria-label="Ajouter un">+</button></div></div>';
- }).join('');
- $('clients').innerHTML=S.clients.map(function(c){
-  var num=c.t.replace(/\s/g,'').replace(/^0/,'33');
-  return '<div class="item"><div><p>'+c.n+'</p><small>'+c.o+' commandes</small></div><a class="wa" href="https://wa.me/'+num+'" target="_blank" rel="noopener">WhatsApp</a></div>';
- }).join('');
-}
-document.addEventListener('click',function(e){
- var b=e.target.closest('button');if(!b)return;
- if(b.dataset.v){
-  document.querySelectorAll('.view').forEach(function(v){v.classList.remove('on')});
-  document.querySelectorAll('nav button').forEach(function(x){x.classList.remove('on')});
-  $('v-'+b.dataset.v).classList.add('on');b.classList.add('on');window.scrollTo(0,0);return;
- }
- if(b.dataset.o){
-  var o=S.orders.find(function(x){return x.id==b.dataset.o});
-  if(o&&o.s!=='done'){o.s=next[o.s];save();render();toast('Commande : '+label[o.s])}
-  return;
- }
- if(b.dataset.s){
-  var p=S.stock[b.dataset.s];p.q=Math.max(0,p.q+Number(b.dataset.d));save();render();
- }
-});
-var OPEN=0,FILT='all',Q='';
+function toast(m){var t=$('toast');t.textContent=m;t.className='toast show';setTimeout(function(){t.className='toast'},1700)}
+var LB={new:'Nouvelle',prep:'En préparation',done:'Expédiée'},NX={new:'prep',prep:'done',done:'done'};
+var RL={ok:'Confirmé',wait:'En attente',fin:'Terminé'},RC={ok:'t-done',wait:'t-new',fin:'t-prep'},RN={wait:'ok',ok:'fin',fin:'wait'};
+var DAYS=['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
+var OPEN=0,OC=-1,FILT='all',CQ='',SUB='rdv',MC=0;
 function stars(n){return '★★★★★'.slice(0,n)+'☆☆☆☆☆'.slice(0,5-n)}
-function orderRow(o){
- return '<div class="ord"><div class="item" data-open="'+o.id+'"><div><p>'+o.client+' · '+o.total+' €</p><small>'+o.items+'</small></div><button class="tag t-'+o.s+'" data-o="'+o.id+'">'+label[o.s]+'</button></div>'+
- (OPEN===o.id?'<div class="det"><p><span>Adresse</span>'+o.addr+'</p><p><span>Paiement</span>'+o.pay+'</p>'+(o.note?'<p><span>Note</span>'+o.note+'</p>':'')+'</div>':'')+'</div>';
-}
+function spent(c){var s=0;c.h.forEach(function(x){s+=x[1]});S.orders.forEach(function(o){if(o.client===c.n)s+=o.total});return s}
+function wa(c,txt){var d=c.t.replace(/\D/g,'');return d?'https://wa.me/225'+d+(txt?'?text='+encodeURIComponent(txt):''):''}
+function oRow(o){return '<div class="ord"><div class="item" data-open="'+o.id+'"><div><p>'+E(o.client)+' · '+F(o.total)+'</p><small>'+E(o.prod)+' ×'+o.qty+'</small></div><button class="tag t-'+o.s+'" data-o="'+o.id+'">'+LB[o.s]+'</button></div>'+(OPEN==o.id?'<div class="det"><p><span>Paiement</span>'+o.pay+'</p></div>':'')+'</div>'}
+function fill(){var s=$('op'),v=s.value;s.innerHTML=S.stock.map(function(p){return '<option value="'+E(p.n)+'">'+E(p.n)+' · '+F(p.p)+'</option>'}).join('');if(v)s.value=v}
 function render(){
- var ca=0,nw=0;
- S.orders.forEach(function(o){ca+=o.total;if(o.s==='new')nw++});
+ var ca=0,nw=0;S.orders.forEach(function(o){ca+=o.total;if(o.s==='new')nw++});
  var low=S.stock.filter(function(p){return p.q<=3});
- var un=S.rev.filter(function(r){return !r.r});
- $('ca').textContent=ca+' €';
- $('nbcmd').textContent=S.orders.length+' commandes aujourd’hui';
+ $('shop').textContent=S.shop;$('ca').textContent=F(ca);$('nbcmd').textContent=S.orders.length+' commandes aujourd’hui';
  $('kNew').textContent=nw;$('kLow').textContent=low.length;
+ var mt=S.base+ca,pc=Math.min(100,Math.round(mt/S.goal*100));
+ $('goal').innerHTML='<span>Objectif du mois</span><strong>'+F(mt)+'</strong><div class="bar"><i style="width:'+pc+'%"></i></div><span>'+pc+' % de '+F(S.goal)+'</span>';
+ $('lowbox').innerHTML=low.length?'<h2>Stock à recommander</h2>'+low.map(function(p){return '<div class="item"><div><p class="low">'+E(p.n)+'</p><small>Plus que '+p.q+' en stock</small></div><button class="tag t-new" data-re="'+S.stock.indexOf(p)+'">Recommander</button></div>'}).join(''):'';
  var wk=S.week.concat([ca]),mx=Math.max.apply(null,wk),d='LMMJVSD',svg='',sum=0;
  wk.forEach(function(v,i){sum+=v;var h=Math.round(v/mx*66),x=i*42+8;
-  svg+='<rect x="'+x+'" y="'+(82-h)+'" width="30" height="'+h+'" rx="6" style="fill:var('+(i===6?'--acc':'--line')+')"/><text x="'+(x+15)+'" y="'+(78-h)+'" text-anchor="middle" style="fill:var(--ink);font-size:10px">'+v+'</text><text x="'+(x+15)+'" y="99" text-anchor="middle" style="fill:var(--mut);font-size:11px">'+d[i]+'</text>'});
- $('chart').innerHTML='<svg viewBox="0 0 300 104" width="100%" role="img" aria-label="Ventes des 7 derniers jours">'+svg+'</svg><span>Moyenne : '+Math.round(sum/7)+' € par jour</span>';
- var td=S.orders.filter(function(o){return o.s==='new'}).map(orderRow).join('');
- td+=low.map(function(p){return '<div class="item"><div><p class="low">'+p.n+'</p><small>Plus que '+p.q+' en stock</small></div></div>'}).join('');
- if(un.length)td+='<div class="item"><div><p>Avis sans réponse : '+un.length+'</p><small>Un client attend votre réponse</small></div></div>';
+  svg+='<rect x="'+x+'" y="'+(82-h)+'" width="30" height="'+h+'" rx="6" style="fill:var('+(i===6?'--acc':'--line')+')"/><text x="'+(x+15)+'" y="'+(78-h)+'" text-anchor="middle" style="fill:var(--ink);font-size:10px">'+(Math.round(v/100)/10+'').replace('.',',')+'k</text><text x="'+(x+15)+'" y="99" text-anchor="middle" style="fill:var(--mut);font-size:11px">'+d[i]+'</text>'});
+ $('chart').innerHTML='<svg viewBox="0 0 300 104" width="100%" role="img" aria-label="Ventes des 7 derniers jours en milliers de FCFA">'+svg+'</svg><span class="sub">Moyenne : '+F(sum/7)+' par jour</span>';
+ var td=S.orders.filter(function(o){return o.s==='new'}).map(oRow).join('');
+ var un=S.rev.filter(function(r){return !r.r}).length;
+ if(un)td+='<div class="item"><div><p>Avis sans réponse : '+un+'</p><small>Allez dans Plus → Avis</small></div></div>';
  $('todo').innerHTML=td||'<div class="item"><small>Rien à faire, tout est à jour.</small></div>';
- var L=S.orders.filter(function(o){return (FILT==='all'||o.s===FILT)&&(o.client+' '+o.items).toLowerCase().indexOf(Q)>-1});
- $('orders').innerHTML=L.map(orderRow).join('')||'<div class="item"><small>Aucune commande trouvée.</small></div>';
- document.querySelectorAll('.chip').forEach(function(c){c.classList.toggle('on',c.dataset.f===FILT)});
+ var L=S.orders.filter(function(o){return FILT==='all'||o.s===FILT});
+ $('orders').innerHTML=L.map(oRow).join('')||'<div class="item"><small>Aucune commande.</small></div>';
+ document.querySelectorAll('[data-f]').forEach(function(c){c.classList.toggle('on',c.dataset.f===FILT)});
  var val=0;S.stock.forEach(function(p){val+=p.q*p.p});
- $('stockval').textContent='Valeur du stock : '+val+' € · '+S.stock.length+' produits';
- $('stock').innerHTML=S.stock.map(function(p,i){
-  return '<div class="item"><div><p class="'+(p.q<=3?'low':'')+'">'+p.n+'</p><small>'+p.p+' € l’unité'+(p.q<=3?' · à recommander':'')+'</small></div><div class="qty"><button data-s="'+i+'" data-d="-1" aria-label="Retirer un">−</button><b>'+p.q+'</b><button data-s="'+i+'" data-d="1" aria-label="Ajouter un">+</button></div></div>';
- }).join('');
- $('clients').innerHTML=S.clients.map(function(c){
-  var num=c.t.replace(/\s/g,'').replace(/^0/,'33');
-  return '<div class="item"><div><p>'+c.n+(c.o>=5?' <span class="tag t-prep">Fidèle</span>':'')+'</p><small>'+c.o+' commandes · '+c.t+'</small></div><a class="wa" href="https://wa.me/'+num+'" target="_blank" rel="noopener">WhatsApp</a></div>';
- }).join('');
- var tot=0;S.rev.forEach(function(r){tot+=r.st});
- $('revavg').textContent=(tot/S.rev.length).toFixed(1).replace('.',',')+' / 5 · '+S.rev.length+' avis';
- $('reviews').innerHTML=S.rev.map(function(r){
-  return '<div class="item"><div><p>'+r.n+'<span class="stars">'+stars(r.st)+'</span></p><small>'+r.t+'</small>'+(r.r?'<small class="rep">Votre réponse : '+r.r+'</small>':'')+'</div>'+(r.r?'':'<button class="tag t-new" data-r="'+r.id+'">Répondre</button>')+'</div>';
- }).join('');
+ $('stockval').textContent='Valeur du stock : '+F(val)+' · '+S.stock.length+' produits';
+ $('stock').innerHTML=S.stock.map(function(p,i){return '<div class="item"><div><p class="'+(p.q<=3?'low':'')+'">'+E(p.n)+'</p><small>'+F(p.p)+(p.q<=3?' · à recommander':'')+'</small></div><div class="qty"><button data-s="'+i+'" data-d="-1" aria-label="Retirer un">−</button><b>'+p.q+'</b><button data-s="'+i+'" data-d="1" aria-label="Ajouter un">+</button></div></div>'}).join('');
+ var CL=S.clients.filter(function(c){return (c.n+c.t).toLowerCase().indexOf(CQ)>-1});
+ $('clients').innerHTML=CL.map(function(c){var i=S.clients.indexOf(c),h='';
+  if(OC===i){h='<div class="det">'+c.h.map(function(x){return '<p><span>'+E(x[0])+'</span>'+F(x[1])+'</p>'}).join('')+S.orders.filter(function(o){return o.client===c.n}).map(function(o){return '<p><span>'+E(o.prod)+' ×'+o.qty+'</span>'+F(o.total)+'</p>'}).join('')+'</div>'}
+  return '<div class="ord"><div class="item" data-c="'+i+'"><div><p>'+E(c.n)+(c.h.length>=3?' <span class="tag t-prep">Fidèle</span>':'')+'</p><small>'+(c.t?'+225 '+c.t+' · ':'')+'Total dépensé : '+F(spent(c))+'</small></div>'+(c.t?'<a class="wa" href="'+wa(c)+'" target="_blank" rel="noopener">WhatsApp</a>':'')+'</div>'+h+'</div>'}).join('')||'<div class="item"><small>Aucun client trouvé.</small></div>';
+ document.querySelectorAll('[data-u]').forEach(function(c){c.classList.toggle('on',c.dataset.u===SUB)});
+ var h='';
+ if(SUB==='rdv'){DAYS.forEach(function(dn,k){var l=S.rdv.filter(function(r){return r.d===k});h+='<h2>'+dn+'</h2>'+(l.map(function(r){return '<div class="item"><div><p>'+r.h+' · '+E(r.n)+'</p><small>'+E(r.w)+'</small></div><button class="tag '+RC[r.s]+'" data-rd="'+r.id+'">'+RL[r.s]+'</button></div>'}).join('')||'<small class="sub">Libre</small>')})}
+ else if(SUB==='avis'){var tot=0;S.rev.forEach(function(r){tot+=r.st});h='<p class="sub" style="margin-bottom:10px">'+(tot/S.rev.length).toFixed(1).replace('.',',')+' / 5 · '+S.rev.length+' avis</p>'+S.rev.map(function(r){return '<div class="item"><div><p>'+E(r.n)+'<span class="stars">'+stars(r.st)+'</span></p><small>'+E(r.t)+'</small>'+(r.r?'<small class="rep">Votre réponse : '+E(r.r)+'</small>':'')+'</div>'+(r.r?'':'<button class="tag t-new" data-r="'+r.id+'">Répondre</button>')+'</div>'}).join('')}
+ else{var c=S.clients[MC]||S.clients[0],pr=c.n.split(' ')[0];
+  var T=[['Confirmation de commande','Bonjour '+pr+', votre commande est bien confirmée. Merci de votre confiance ! – '+S.shop],['Relance client','Bonjour '+pr+', un produit que vous aimez est de nouveau en stock. Passez nous voir ou répondez à ce message !'],['Promotion','Bonjour '+pr+', cette semaine : 10 % de réduction sur toute la boutique. – '+S.shop]];
+  h='<label style="margin:0">Client</label><select id="mc">'+S.clients.map(function(x,i){return '<option value="'+i+'"'+(i===MC?' selected':'')+'>'+E(x.n)+'</option>'}).join('')+'</select>'+T.map(function(m){return '<div class="card" style="margin-top:10px"><p style="font-weight:600">'+m[0]+'</p><p class="msg">'+E(m[1])+'</p>'+(c.t?'<a class="wa" href="'+wa(c,m[1])+'" target="_blank" rel="noopener">Envoyer sur WhatsApp</a>':'<small class="sub">Pas de numéro pour ce client</small>')+'</div>'}).join('')}
+ $('plus').innerHTML=h;fill();
 }
-document.addEventListener('click',function(e){
- var t=e.target,b=t.closest('button'),r;
- if(b&&b.id==='reset'){try{localStorage.removeItem(KEY)}catch(x){}location.reload();return}
- if(b&&b.dataset.f){FILT=b.dataset.f;render();return}
- if(b&&b.dataset.r){var v=S.rev.find(function(x){return x.id==b.dataset.r});v.r=v.st>=4?'Merci beaucoup pour votre retour, à très bientôt !':'Désolé pour ce souci, nous vous contactons pour arranger ça.';save();render();toast('Réponse enregistrée');return}
- if(b&&b.id==='addp'){var n=$('pn').value.trim(),p=Number($('pp').value),q=Math.round(Number($('pq').value))||0;if(!n||!(p>0)){toast('Indiquez un nom et un prix');return}S.stock.push({n:n,p:p,q:Math.max(0,q)});$('pn').value=$('pp').value=$('pq').value='';save();render();toast('Produit ajouté');return}
- if(!b&&!t.closest('a')&&(r=t.closest('[data-open]'))){var id=Number(r.dataset.open);OPEN=OPEN===id?0:id;render()}
-});
-$('q').addEventListener('input',function(e){Q=e.target.value.trim().toLowerCase();render()});
 var CUR=0,N=5,pg=$('pager'),vp=$('vp');
 var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
-function go(i,anim){
- CUR=Math.max(0,Math.min(N-1,i));
- pg.style.transition=(anim===false||calm)?'none':'transform .32s cubic-bezier(.2,.8,.2,1)';
- pg.style.transform='translateX('+(-CUR*100)+'%)';
- document.querySelectorAll('nav button').forEach(function(b,k){b.classList.toggle('on',k===CUR)});
-}
+function go(i,anim){CUR=Math.max(0,Math.min(N-1,i));pg.style.transition=(anim===false||calm)?'none':'transform .32s cubic-bezier(.2,.8,.2,1)';pg.style.transform='translateX('+(-CUR*100)+'%)';document.querySelectorAll('nav button').forEach(function(b,k){b.classList.toggle('on',k===CUR)})}
+function reset(){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}
+function setTheme(t){document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('boutique-theme',t)}catch(e){}$('theme').textContent=t==='dark'?'Activé':'Désactivé'}
 document.addEventListener('click',function(e){
- var b=e.target.closest('nav button');if(!b||!b.dataset.v)return;
- go(Array.prototype.indexOf.call(document.querySelectorAll('nav button'),b));
+ var t=e.target,b=t.closest('button'),r;
+ if(t.id==='sheet'){$('sheet').classList.remove('on');return}
+ if(b){var D=b.dataset;
+  if(D.i!==undefined){go(Number(D.i));return}
+  if(b.id==='gear'){$('sn').value=S.shop;$('sg').value=S.goal;setTheme(document.documentElement.getAttribute('data-theme'));$('sheet').classList.add('on');return}
+  if(b.id==='x'){$('sheet').classList.remove('on');return}
+  if(b.id==='theme'){setTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');return}
+  if(b.classList.contains('rst')){reset();return}
+  if(D.o){var o=S.orders.find(function(x){return x.id==D.o});if(o&&o.s!=='done'){o.s=NX[o.s];save();render();toast('Commande : '+LB[o.s])}return}
+  if(D.s!==undefined){var p=S.stock[D.s];p.q=Math.max(0,p.q+Number(D.d));save();render();return}
+  if(D.re!==undefined){S.stock[D.re].q+=10;save();render();toast('10 unités commandées (démo)');return}
+  if(D.f){FILT=D.f;render();return}
+  if(D.u){SUB=D.u;render();return}
+  if(D.rd){var q=S.rdv.find(function(x){return x.id==D.rd});q.s=RN[q.s];save();render();return}
+  if(D.r){var v=S.rev.find(function(x){return x.id==D.r});v.r=v.st>=4?'Merci beaucoup pour votre retour, à très bientôt !':'Désolé pour ce souci, nous vous contactons pour arranger ça.';save();render();toast('Réponse enregistrée');return}
+  if(b.id==='addo'){var c=$('oc').value.trim(),pd=S.stock.find(function(x){return x.n===$('op').value}),n=Math.max(1,Math.round(Number($('oq').value))||1);
+   if(!c||!pd){toast('Indiquez le client et le produit');return}
+   if(pd.q<n){toast('Stock insuffisant : '+pd.q+' restant(s)');return}
+   pd.q-=n;S.orders.unshift({id:Date.now(),client:c,prod:pd.n,qty:n,total:n*pd.p,pay:$('opay').value,s:'new'});
+   if(!S.clients.some(function(x){return x.n===c}))S.clients.push({n:c,t:'',h:[]});
+   $('oc').value='';$('oq').value=1;save();render();toast('Commande ajoutée');return}
+  if(b.id==='addp'){var nm=$('pn').value.trim(),pp=Number($('pp').value),qq=Math.round(Number($('pq').value))||0;if(!nm||!(pp>0)){toast('Indiquez un nom et un prix');return}S.stock.push({n:nm,p:pp,q:Math.max(0,qq)});$('pn').value=$('pp').value=$('pq').value='';save();render();toast('Produit ajouté');return}
+  return}
+ if(!t.closest('a')){if(r=t.closest('[data-open]')){OPEN=OPEN==r.dataset.open?0:r.dataset.open;render()}else if(r=t.closest('[data-c]')){var k=Number(r.dataset.c);OC=OC===k?-1:k;render()}}
 });
+document.addEventListener('input',function(e){var i=e.target.id;
+ if(i==='cq'){CQ=e.target.value.trim().toLowerCase();render()}
+ if(i==='sn'){S.shop=e.target.value||'Ma Boutique';save();$('shop').textContent=S.shop}
+ if(i==='sg'){S.goal=Math.max(1,Number(e.target.value)||600000);save();render()}});
+document.addEventListener('change',function(e){if(e.target.id==='mc'){MC=Number(e.target.value);render()}});
 var sx=0,sy=0,dx=0,drag=false,lock=null,st=0;
-vp.addEventListener('touchstart',function(e){
- if(e.target.closest('.chips,input')){drag=false;return}
- var t=e.touches[0];sx=t.clientX;sy=t.clientY;dx=0;lock=null;drag=true;st=Date.now();
-},{passive:true});
-vp.addEventListener('touchmove',function(e){
- if(!drag)return;
- var t=e.touches[0],mx=t.clientX-sx,my=t.clientY-sy;
- if(lock===null){
-  if(Math.abs(mx)<8&&Math.abs(my)<8)return;
-  lock=Math.abs(mx)>Math.abs(my)?'x':'y';
- }
+vp.addEventListener('touchstart',function(e){if(e.target.closest('.chips,input,select')){drag=false;return}var t=e.touches[0];sx=t.clientX;sy=t.clientY;dx=0;lock=null;drag=true;st=Date.now()},{passive:true});
+vp.addEventListener('touchmove',function(e){if(!drag)return;var t=e.touches[0],mx=t.clientX-sx,my=t.clientY-sy;
+ if(lock===null){if(Math.abs(mx)<8&&Math.abs(my)<8)return;lock=Math.abs(mx)>Math.abs(my)?'x':'y'}
  if(lock==='y'){drag=false;return}
- dx=mx;
- if((CUR===0&&dx>0)||(CUR===N-1&&dx<0))dx*=0.3;
- pg.style.transition='none';
- pg.style.transform='translateX(calc('+(-CUR*100)+'% + '+dx+'px))';
-},{passive:true});
-vp.addEventListener('touchend',function(){
- if(!drag)return;
- drag=false;
+ dx=mx;if((CUR===0&&dx>0)||(CUR===N-1&&dx<0))dx*=0.3;
+ pg.style.transition='none';pg.style.transform='translateX(calc('+(-CUR*100)+'% + '+dx+'px))'},{passive:true});
+vp.addEventListener('touchend',function(){if(!drag)return;drag=false;
  var w=vp.clientWidth,fast=Date.now()-st<300&&Math.abs(dx)>40,i=CUR;
- if(dx<-w*0.25||(fast&&dx<0))i=CUR+1;
- else if(dx>w*0.25||(fast&&dx>0))i=CUR-1;
- dx=0;go(i);
-},{passive:true});
+ if(dx<-w*0.25||(fast&&dx<0))i=CUR+1;else if(dx>w*0.25||(fast&&dx>0))i=CUR-1;
+ dx=0;go(i)},{passive:true});
 vp.addEventListener('touchcancel',function(){if(drag){drag=false;dx=0;go(CUR)}},{passive:true});
 render();
 </script>
