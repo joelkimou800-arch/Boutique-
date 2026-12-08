@@ -22,7 +22,7 @@ h1{font-size:22px;font-weight:800}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:6px}
 #gear{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:22px}
 #vp{flex:1;min-height:0;overflow:hidden}
-#pager{display:flex;width:100%;height:100%;will-change:transform}
+#pager{display:flex;width:100%;height:100%}
 .view{flex:0 0 100%;min-width:0;height:100%;overflow-y:auto;overflow-x:hidden;padding:4px 16px 110px;touch-action:pan-y}
 h2{font-size:16px;font-weight:600;margin:18px 0 8px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
@@ -71,26 +71,44 @@ nav button.on{color:var(--acc);background:var(--accbg)}
 .panel{width:100%;max-width:520px;margin:0 auto;background:var(--card);border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px))}
 .ph{display:flex;justify-content:space-between;align-items:center;font-size:18px;margin-bottom:6px}
 label{display:block;font-size:13px;color:var(--mut);margin-top:10px}
+.help summary{list-style:none;display:flex;justify-content:space-between;align-items:center}
+.help summary::-webkit-details-marker{display:none}
+.help summary::after{content:'';width:9px;height:9px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg);transition:transform .2s;margin-right:4px}
+.help[open] summary::after{transform:rotate(-135deg)}
+.wal{cursor:pointer}
+.item>b{flex:none;font-size:15px;white-space:nowrap}
+.plan.cur{border-color:var(--acc)}
+.price{font-size:26px;font-weight:800;margin:4px 0 8px}
+.price small{font-size:13px;color:var(--mut);font-weight:400}
+#plus{min-height:60vh}
 </style>
 </head>
 <body>
 <header>
   <div><h1 id="shop">Ma Boutique</h1><p class="sub"><span class="dot"></span>Boutique ouverte · données de démo</p></div>
-  <button id="gear" aria-label="Paramètres">⚙︎</button>
+  <button id="gear" aria-label="Réglages"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="15" cy="6" r="2.5" style="fill:var(--card)"/><circle cx="8" cy="12" r="2.5" style="fill:var(--card)"/><circle cx="16" cy="18" r="2.5" style="fill:var(--card)"/></svg></button>
 </header>
 <div id="vp"><div id="pager">
 
 <section id="v-home" class="view">
   <details class="card help" open><summary>C’est quoi cette page ?</summary>
     <p>Voici l’appli qu’aurait un commerçant sur son téléphone : ses ventes en FCFA, ses commandes, son stock, ses clients, ses rendez-vous et ses avis, au même endroit. Les chiffres sont fictifs.</p>
-    <p><b>Essayez en 4 gestes :</b><br>1. Touchez le statut d’une commande pour la faire avancer<br>2. Dans <b>Commandes</b>, ouvrez « Nouvelle commande » et ajoutez-en une<br>3. Touchez ⚙︎ en haut à droite : mode sombre, objectif, nom de la boutique<br>4. Glissez l’écran vers la gauche ou la droite pour changer de page</p>
-    <p class="sub">Nouveau : rendez-vous, avis et messages WhatsApp sont dans l’onglet <b>Plus</b>. Sur Android : menu ⋮ de Chrome → « Ajouter à l’écran d’accueil ».</p>
+    <p><b>Essayez en 4 gestes :</b><br>1. Touchez le statut d’une commande pour la faire avancer<br>2. Dans <b>Commandes</b>, ouvrez « Nouvelle commande » et ajoutez-en une<br>3. Touchez l’icône Réglages en haut à droite : mode sombre, objectif, nom de la boutique<br>4. Glissez l’écran vers la gauche ou la droite pour changer de page</p>
+    </details>
+  <details class="card help"><summary>Nouveautés de cette mise à jour</summary>
+    <p>• <b>Portefeuille</b> : soldes Orange Money, MTN MoMo, Wave et espèces, encaissements et retraits (Plus → Portefeuille)</p>
+    <p>• <b>Forfaits</b> : choisissez une formule d’abonnement (Plus → Forfaits)</p>
+    <p>• Page <b>Avis</b> corrigée et nouvelle icône Réglages</p>
+    <p class="sub">Sur Android : menu ⋮ de Chrome → « Ajouter à l’écran d’accueil ».</p>
   </details>
-  <div class="hero"><small>Ventes du jour</small><b id="ca"></b><small id="nbcmd"></small></div>
+  <div class="chips" id="days"></div>
+  <div class="hero"><small id="hl">Ventes du jour</small><b id="ca"></b><small id="nbcmd"></small></div>
   <div class="card goal" id="goal"></div>
+  <div class="card goal wal" id="walcard" data-wal="1"></div>
   <div class="row"><div class="card kpi"><b id="kNew">0</b><span>Commandes à traiter</span></div><div class="card kpi"><b id="kLow">0</b><span>Produits presque épuisés</span></div></div>
   <div id="lowbox"></div>
   <h2>Cette semaine</h2><div class="card" id="chart"></div>
+  <h2 id="dh">Détail du jour</h2><div id="dsales"></div>
   <h2>À traiter</h2><div id="todo"></div>
   <div class="card"><p style="font-weight:600">Ceci est une démo</p><p class="sub">Touchez, modifiez, ajoutez : tout est fait pour essayer.</p><button class="add soft rst">Remettre la démo à zéro</button></div>
 </section>
@@ -121,7 +139,7 @@ label{display:block;font-size:13px;color:var(--mut);margin-top:10px}
 
 <section id="v-plus" class="view">
   <h2>Plus</h2>
-  <div class="chips"><button class="chip on" data-u="rdv">Rendez-vous</button><button class="chip" data-u="avis">Avis</button><button class="chip" data-u="msg">Messages</button></div>
+  <div class="chips"><button class="chip on" data-u="rdv">Rendez-vous</button><button class="chip" data-u="avis">Avis</button><button class="chip" data-u="msg">Messages</button><button class="chip" data-u="wallet">Portefeuille</button><button class="chip" data-u="plans">Forfaits</button></div>
   <div id="plus"></div>
 </section>
 
@@ -144,37 +162,72 @@ var KEY='boutique-demo-v3';
 function $(i){return document.getElementById(i)}
 function F(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0')+'\u00a0FCFA'}
 function E(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-var init={shop:'Ma Boutique',goal:600000,base:410000,week:[24000,18500,36000,31500,52000,44000],
+var init={shop:'Ma Boutique',goal:600000,base:410000,plan:'gratuit',hist:[[['Awa T.','Pagne wax',2,16000,'Wave'],['Yao B.','Savon d’Alep',2,3000,'Espèces'],['Fatou D.','Bougie parfumée',2,5000,'Orange Money']],[['Serge N.','Bougie parfumée',3,7500,'MTN MoMo'],['Mariam S.','Pagne wax',1,8000,'Wave'],['Aminata K.','Beurre de karité',1,3000,'Orange Money']],[['Kouassi M.','Coffret découverte',2,30000,'Wave'],['Awa T.','Beurre de karité',2,6000,'Espèces']],[['Fatou D.','Coffret découverte',1,15000,'Orange Money'],['Yao B.','Pagne wax',1,8000,'MTN MoMo'],['Mariam S.','Beurre de karité',1,3000,'Espèces'],['Serge N.','Bougie parfumée',1,2500,'Wave'],['Aminata K.','Savon d’Alep',2,3000,'Orange Money']],[['Kouassi M.','Coffret découverte',2,30000,'Orange Money'],['Awa T.','Pagne wax',2,16000,'Wave'],['Fatou D.','Beurre de karité',2,6000,'MTN MoMo']],[['Yao B.','Coffret découverte',1,15000,'Wave'],['Mariam S.','Pagne wax',3,24000,'Orange Money'],['Serge N.','Bougie parfumée',2,5000,'Espèces']]],wal:{om:85000,momo:42000,wave:63500,cash:28500},tx:[{l:'Commande – Kouassi M.',a:15000,d:'Aujourd’hui'},{l:'Commande – Fatou D.',a:7500,d:'Aujourd’hui'},{l:'Commande – Yao B.',a:3000,d:'Aujourd’hui'},{l:'Commande – Aminata K.',a:3000,d:'Aujourd’hui'},{l:'Retrait – Wave',a:-20000,d:'Hier'}],week:[24000,18500,36000,31500,52000,44000],
  stock:[{n:'Savon d’Alep',p:1500,q:14},{n:'Beurre de karité',p:3000,q:3},{n:'Bougie parfumée',p:2500,q:22},{n:'Pagne wax',p:8000,q:2},{n:'Coffret découverte',p:15000,q:9}],
  orders:[{id:1,client:'Aminata K.',prod:'Savon d’Alep',qty:2,total:3000,pay:'Orange Money',s:'new'},{id:2,client:'Yao B.',prod:'Beurre de karité',qty:1,total:3000,pay:'Wave',s:'new'},{id:3,client:'Fatou D.',prod:'Bougie parfumée',qty:3,total:7500,pay:'MTN MoMo',s:'prep'},{id:4,client:'Kouassi M.',prod:'Coffret découverte',qty:1,total:15000,pay:'Espèces',s:'done'}],
  clients:[{n:'Aminata K.',t:'07 00 00 00 01',h:[['Savon d’Alep ×4',6000],['Pagne wax ×1',8000]]},{n:'Yao B.',t:'05 00 00 00 02',h:[['Beurre de karité ×2',6000]]},{n:'Fatou D.',t:'01 00 00 00 03',h:[['Bougie parfumée ×6',15000],['Savon d’Alep ×2',3000],['Pagne wax ×2',16000]]},{n:'Kouassi M.',t:'07 00 00 00 04',h:[]}],
  rdv:[{id:1,n:'Aminata K.',w:'Retrait de commande',d:0,h:'10:00',s:'ok'},{id:2,n:'Yao B.',w:'Essayage pagne',d:1,h:'14:30',s:'wait'},{id:3,n:'Fatou D.',w:'Livraison à Cocody',d:2,h:'09:00',s:'ok'},{id:4,n:'Serge N.',w:'Commande en gros',d:3,h:'16:00',s:'wait'},{id:5,n:'Mariam S.',w:'Retrait coffret',d:4,h:'11:00',s:'fin'}],
  rev:[{id:1,n:'Awa T.',st:5,t:'Beurre de karité de super qualité, livraison rapide.',r:''},{id:2,n:'Serge N.',st:3,t:'Bon produit mais colis un peu abîmé.',r:''},{id:3,n:'Mariam S.',st:5,t:'Très bon accueil, je recommande.',r:'Merci Mariam, à bientôt !'}]};
 var S;try{var raw=localStorage.getItem(KEY);S=raw?JSON.parse(raw):null}catch(e){S=null}
-if(!S)S=JSON.parse(JSON.stringify(init));
+if(!S||typeof S!=='object')S=JSON.parse(JSON.stringify(init));
+['stock','orders','clients','rdv','rev','week'].forEach(function(k){if(!Array.isArray(S[k]))S[k]=JSON.parse(JSON.stringify(init[k]))});
+if(!S.shop)S.shop=init.shop;if(!(S.goal>0))S.goal=init.goal;if(!(S.base>=0))S.base=init.base;
+if(!S.wal||typeof S.wal!=='object')S.wal=JSON.parse(JSON.stringify(init.wal));
+if(!Array.isArray(S.tx))S.tx=JSON.parse(JSON.stringify(init.tx));
+if(!S.plan)S.plan='gratuit';
+if(!Array.isArray(S.hist)||S.hist.length!==6)S.hist=JSON.parse(JSON.stringify(init.hist));
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function toast(m){var t=$('toast');t.textContent=m;t.className='toast show';setTimeout(function(){t.className='toast'},1700)}
 var LB={new:'Nouvelle',prep:'En préparation',done:'Expédiée'},NX={new:'prep',prep:'done',done:'done'};
 var RL={ok:'Confirmé',wait:'En attente',fin:'Terminé'},RC={ok:'t-done',wait:'t-new',fin:'t-prep'},RN={wait:'ok',ok:'fin',fin:'wait'};
 var DAYS=['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
 var OPEN=0,OC=-1,FILT='all',CQ='',SUB='rdv',MC=0;
-function stars(n){return '★★★★★'.slice(0,n)+'☆☆☆☆☆'.slice(0,5-n)}
+function stars(n){n=Math.max(0,Math.min(5,Number(n)||0));return '★'.repeat(n)+'☆'.repeat(5-n)}
 function spent(c){var s=0;c.h.forEach(function(x){s+=x[1]});S.orders.forEach(function(o){if(o.client===c.n)s+=o.total});return s}
 function wa(c,txt){var d=c.t.replace(/\D/g,'');return d?'https://wa.me/225'+d+(txt?'?text='+encodeURIComponent(txt):''):''}
 function oRow(o){return '<div class="ord"><div class="item" data-open="'+o.id+'"><div><p>'+E(o.client)+' · '+F(o.total)+'</p><small>'+E(o.prod)+' ×'+o.qty+'</small></div><button class="tag t-'+o.s+'" data-o="'+o.id+'">'+LB[o.s]+'</button></div>'+(OPEN==o.id?'<div class="det"><p><span>Paiement</span>'+o.pay+'</p></div>':'')+'</div>'}
+var SD=6,WD=['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'];
+function dayDate(i){var d=new Date();d.setDate(d.getDate()-(6-i));return d}
+function daySales(i){return i===6?S.orders.map(function(o){return [o.client,o.prod,o.qty,o.total,o.pay]}):S.hist[i]}
+function dayTot(i){var t=0;daySales(i).forEach(function(x){t+=x[3]});return t}
+function dayLong(d){return d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}
+var WN={om:'Orange Money',momo:'MTN MoMo',wave:'Wave',cash:'Espèces'};
+var PL=[{k:'gratuit',n:'Gratuit',p:0,f:['1 boutique','30 commandes par mois','Stock et clients']},{k:'essentiel',n:'Essentiel',p:5000,f:['Commandes illimitées','Messages WhatsApp','Objectif du mois et avis']},{k:'pro',n:'Pro',p:12000,f:['Plusieurs boutiques','Rendez-vous et rappels','Statistiques détaillées']}];
+function walletHTML(){
+ var t=0,k;for(k in S.wal)t+=S.wal[k];
+ var h='<div class="hero"><small>Solde total</small><b>'+F(t)+'</b><small>Argent encaissé sur vos moyens de paiement</small></div>';
+ h+=Object.keys(WN).map(function(k){return '<div class="item"><div><p>'+WN[k]+'</p><small>Disponible</small></div><b>'+F(S.wal[k])+'</b></div>'}).join('');
+ h+='<h2>Encaisser ou retirer</h2><input id="wamt" type="number" inputmode="numeric" placeholder="Montant en FCFA" style="margin-top:0"><select id="wsrc">'+Object.keys(WN).map(function(k){return '<option value="'+k+'">'+WN[k]+'</option>'}).join('')+'</select><div class="row" style="margin-top:10px"><button class="add" data-w="in" style="margin:0">Encaisser</button><button class="add soft" data-w="out" style="margin:0">Retirer</button></div>';
+ h+='<h2>Dernières opérations</h2>'+S.tx.slice(0,8).map(function(x){return '<div class="item"><div><p>'+E(x.l)+'</p><small>'+x.d+'</small></div><b style="color:var('+(x.a<0?'--warn':'--ok')+')">'+(x.a<0?'−':'+')+F(Math.abs(x.a))+'</b></div>'}).join('');
+ return h}
+function plansHTML(){
+ return '<p class="sub" style="margin-bottom:10px">Exemples de forfaits pour la démo. Aucun paiement réel.</p>'+PL.map(function(p){var on=S.plan===p.k;
+  return '<div class="card plan'+(on?' cur':'')+'"><div style="display:flex;justify-content:space-between;align-items:center"><p style="font-weight:800;font-size:18px">'+p.n+'</p>'+(on?'<span class="tag t-done">Forfait actuel</span>':'')+'</div><p class="price">'+(p.p?F(p.p)+' <small>/ mois</small>':'0 FCFA')+'</p>'+p.f.map(function(x){return '<p class="msg" style="margin:3px 0">✓ '+x+'</p>'}).join('')+(on?'':'<button class="add" data-pl="'+p.k+'">Choisir ce forfait</button>')+'</div>'}).join('')}
 function fill(){var s=$('op'),v=s.value;s.innerHTML=S.stock.map(function(p){return '<option value="'+E(p.n)+'">'+E(p.n)+' · '+F(p.p)+'</option>'}).join('');if(v)s.value=v}
-function render(){
+function render(){try{render0()}catch(e){var p=$('plus');if(p)p.innerHTML='<div class="card"><p style="font-weight:600">Un problème est survenu</p><p class="sub">'+E(e&&e.message||e)+'</p><button class="add soft rst">Remettre la démo à zéro</button></div>'}}
+function render0(){
  var ca=0,nw=0;S.orders.forEach(function(o){ca+=o.total;if(o.s==='new')nw++});
  var low=S.stock.filter(function(p){return p.q<=3});
- $('shop').textContent=S.shop;$('ca').textContent=F(ca);$('nbcmd').textContent=S.orders.length+' commandes aujourd’hui';
+ $('shop').textContent=S.shop;
  $('kNew').textContent=nw;$('kLow').textContent=low.length;
  var mt=S.base+ca,pc=Math.min(100,Math.round(mt/S.goal*100));
  $('goal').innerHTML='<span>Objectif du mois</span><strong>'+F(mt)+'</strong><div class="bar"><i style="width:'+pc+'%"></i></div><span>'+pc+' % de '+F(S.goal)+'</span>';
  $('lowbox').innerHTML=low.length?'<h2>Stock à recommander</h2>'+low.map(function(p){return '<div class="item"><div><p class="low">'+E(p.n)+'</p><small>Plus que '+p.q+' en stock</small></div><button class="tag t-new" data-re="'+S.stock.indexOf(p)+'">Recommander</button></div>'}).join(''):'';
- var wk=S.week.concat([ca]),mx=Math.max.apply(null,wk),d='LMMJVSD',svg='',sum=0;
- wk.forEach(function(v,i){sum+=v;var h=Math.round(v/mx*66),x=i*42+8;
-  svg+='<rect x="'+x+'" y="'+(82-h)+'" width="30" height="'+h+'" rx="6" style="fill:var('+(i===6?'--acc':'--line')+')"/><text x="'+(x+15)+'" y="'+(78-h)+'" text-anchor="middle" style="fill:var(--ink);font-size:10px">'+(Math.round(v/100)/10+'').replace('.',',')+'k</text><text x="'+(x+15)+'" y="99" text-anchor="middle" style="fill:var(--mut);font-size:11px">'+d[i]+'</text>'});
- $('chart').innerHTML='<svg viewBox="0 0 300 104" width="100%" role="img" aria-label="Ventes des 7 derniers jours en milliers de FCFA">'+svg+'</svg><span class="sub">Moyenne : '+F(sum/7)+' par jour</span>';
+ var wt=0,wq;for(wq in S.wal)wt+=S.wal[wq];
+ $('walcard').innerHTML='<span>Portefeuille</span><strong>'+F(wt)+'</strong><span>Orange Money · MTN MoMo · Wave · Espèces</span>';
+ var wk=[],sum=0,i0,svg='';for(i0=0;i0<7;i0++){wk.push(i0===6?ca:dayTot(i0));sum+=wk[i0]}
+ var mx=Math.max.apply(null,wk);
+ wk.forEach(function(v,i){var h=Math.round(v/mx*66),x=i*42+8,on=i===SD;
+  svg+='<g data-day="'+i+'" style="cursor:pointer"><rect x="'+(x-4)+'" y="0" width="38" height="106" style="fill:transparent"/><rect x="'+x+'" y="'+(82-h)+'" width="30" height="'+h+'" rx="6" style="fill:var('+(on?'--acc':'--line')+')"/><text x="'+(x+15)+'" y="'+(78-h)+'" text-anchor="middle" style="fill:var(--ink);font-size:10px">'+(Math.round(v/100)/10+'').replace('.',',')+'k</text><text x="'+(x+15)+'" y="100" text-anchor="middle" style="fill:var('+(on?'--acc':'--mut')+');font-size:10px;font-weight:'+(on?700:400)+'">'+WD[dayDate(i).getDay()]+'</text></g>'});
+ $('chart').innerHTML='<svg viewBox="0 0 300 106" width="100%" role="img" aria-label="Ventes des 7 derniers jours en milliers de FCFA">'+svg+'</svg><span class="sub">Touchez un jour pour voir le détail · moyenne : '+F(sum/7)+' par jour</span>';
+ var dt=dayDate(SD),sl=daySales(SD),tt=dayTot(SD),pv=SD>0?dayTot(SD-1):0;
+ $('days').innerHTML=[0,1,2,3,4,5,6].map(function(i){var d2=dayDate(i);return '<button class="chip'+(i===SD?' on':'')+'" data-day="'+i+'">'+(i===6?'Auj.':WD[d2.getDay()]+' '+d2.getDate())+'</button>'}).join('');
+ $('hl').textContent=SD===6?'Ventes du jour':'Ventes du '+dayLong(dt);
+ $('ca').textContent=F(tt);
+ $('nbcmd').textContent=sl.length+' vente'+(sl.length>1?'s':'')+(pv?' · '+(tt>=pv?'+':'−')+Math.abs(Math.round((tt-pv)/pv*100))+' % par rapport à la veille':'');
+ $('dh').textContent=SD===6?'Détail d’aujourd’hui':'Détail · '+dayLong(dt);
+ var byp={};sl.forEach(function(x){byp[x[4]]=(byp[x[4]]||0)+x[3]});
+ $('dsales').innerHTML='<div class="card"><span class="sub">Par moyen de paiement</span>'+Object.keys(byp).map(function(k){return '<p class="msg" style="display:flex;justify-content:space-between;margin:4px 0"><span>'+E(k)+'</span><b>'+F(byp[k])+'</b></p>'}).join('')+'</div>'+sl.map(function(x){return '<div class="item"><div><p>'+E(x[0])+' · '+F(x[3])+'</p><small>'+E(x[1])+' ×'+x[2]+' · '+E(x[4])+'</small></div></div>'}).join('');
  var td=S.orders.filter(function(o){return o.s==='new'}).map(oRow).join('');
  var un=S.rev.filter(function(r){return !r.r}).length;
  if(un)td+='<div class="item"><div><p>Avis sans réponse : '+un+'</p><small>Allez dans Plus → Avis</small></div></div>';
@@ -196,7 +249,8 @@ function render(){
  else{var c=S.clients[MC]||S.clients[0],pr=c.n.split(' ')[0];
   var T=[['Confirmation de commande','Bonjour '+pr+', votre commande est bien confirmée. Merci de votre confiance ! – '+S.shop],['Relance client','Bonjour '+pr+', un produit que vous aimez est de nouveau en stock. Passez nous voir ou répondez à ce message !'],['Promotion','Bonjour '+pr+', cette semaine : 10 % de réduction sur toute la boutique. – '+S.shop]];
   h='<label style="margin:0">Client</label><select id="mc">'+S.clients.map(function(x,i){return '<option value="'+i+'"'+(i===MC?' selected':'')+'>'+E(x.n)+'</option>'}).join('')+'</select>'+T.map(function(m){return '<div class="card" style="margin-top:10px"><p style="font-weight:600">'+m[0]+'</p><p class="msg">'+E(m[1])+'</p>'+(c.t?'<a class="wa" href="'+wa(c,m[1])+'" target="_blank" rel="noopener">Envoyer sur WhatsApp</a>':'<small class="sub">Pas de numéro pour ce client</small>')+'</div>'}).join('')}
- $('plus').innerHTML=h;fill();
+ if(SUB==='wallet')h=walletHTML();else if(SUB==='plans')h=plansHTML();
+ $('plus').innerHTML=h;fill();void vp.offsetHeight;
 }
 var CUR=0,N=5,pg=$('pager'),vp=$('vp');
 var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -216,18 +270,24 @@ document.addEventListener('click',function(e){
   if(D.s!==undefined){var p=S.stock[D.s];p.q=Math.max(0,p.q+Number(D.d));save();render();return}
   if(D.re!==undefined){S.stock[D.re].q+=10;save();render();toast('10 unités commandées (démo)');return}
   if(D.f){FILT=D.f;render();return}
+  if(D.day!==undefined){SD=Number(D.day);render();return}
   if(D.u){SUB=D.u;render();return}
+  if(D.pl){S.plan=D.pl;save();render();toast('Forfait activé (démo, aucun paiement)');return}
+  if(D.w){var am=Math.round(Number($('wamt').value)),wk3=$('wsrc').value;if(!(am>0)){toast('Indiquez un montant');return}
+   if(D.w==='out'&&am>S.wal[wk3]){toast('Solde insuffisant');return}
+   S.wal[wk3]+=D.w==='in'?am:-am;S.tx.unshift({l:(D.w==='in'?'Encaissement – ':'Retrait – ')+WN[wk3],a:D.w==='in'?am:-am,d:'Aujourd’hui'});save();render();toast(D.w==='in'?'Encaissement enregistré':'Retrait effectué (démo)');return}
   if(D.rd){var q=S.rdv.find(function(x){return x.id==D.rd});q.s=RN[q.s];save();render();return}
   if(D.r){var v=S.rev.find(function(x){return x.id==D.r});v.r=v.st>=4?'Merci beaucoup pour votre retour, à très bientôt !':'Désolé pour ce souci, nous vous contactons pour arranger ça.';save();render();toast('Réponse enregistrée');return}
   if(b.id==='addo'){var c=$('oc').value.trim(),pd=S.stock.find(function(x){return x.n===$('op').value}),n=Math.max(1,Math.round(Number($('oq').value))||1);
    if(!c||!pd){toast('Indiquez le client et le produit');return}
    if(pd.q<n){toast('Stock insuffisant : '+pd.q+' restant(s)');return}
    pd.q-=n;S.orders.unshift({id:Date.now(),client:c,prod:pd.n,qty:n,total:n*pd.p,pay:$('opay').value,s:'new'});
+   var wk2={'Orange Money':'om','MTN MoMo':'momo','Wave':'wave','Espèces':'cash'}[$('opay').value];S.wal[wk2]+=n*pd.p;S.tx.unshift({l:'Commande – '+c,a:n*pd.p,d:'Aujourd’hui'});
    if(!S.clients.some(function(x){return x.n===c}))S.clients.push({n:c,t:'',h:[]});
    $('oc').value='';$('oq').value=1;save();render();toast('Commande ajoutée');return}
   if(b.id==='addp'){var nm=$('pn').value.trim(),pp=Number($('pp').value),qq=Math.round(Number($('pq').value))||0;if(!nm||!(pp>0)){toast('Indiquez un nom et un prix');return}S.stock.push({n:nm,p:pp,q:Math.max(0,qq)});$('pn').value=$('pp').value=$('pq').value='';save();render();toast('Produit ajouté');return}
   return}
- if(!t.closest('a')){if(r=t.closest('[data-open]')){OPEN=OPEN==r.dataset.open?0:r.dataset.open;render()}else if(r=t.closest('[data-c]')){var k=Number(r.dataset.c);OC=OC===k?-1:k;render()}}
+ if(!t.closest('a')){if(r=t.closest('[data-open]')){OPEN=OPEN==r.dataset.open?0:r.dataset.open;render()}else if(r=t.closest('[data-c]')){var k=Number(r.dataset.c);OC=OC===k?-1:k;render()}else if(t.closest('[data-wal]')){SUB='wallet';render();go(4)}else if(r=t.closest('[data-day]')){SD=Number(r.dataset.day);render()}}
 });
 document.addEventListener('input',function(e){var i=e.target.id;
  if(i==='cq'){CQ=e.target.value.trim().toLowerCase();render()}
